@@ -1,12 +1,12 @@
 {
-  "name": "finance-tracker",
-  "private": true,
+  "name": "clarity-personal-finance",
+  "version": "1.0.0",
+  "description": "Personal Finance Tracker with Zero-Cost Offline AI Insights (React + Node.js + MongoDB + Chart.js)",
   "scripts": {
-    "setup": "npm i && npm --prefix server i && npm --prefix client i",
-    "dev": "concurrently -n api,web -c blue,green \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
-    "build": "npm --prefix client run build",
-    "start": "npm --prefix server start",
-    "seed": "npm --prefix server run seed"
-  },
-  "devDependencies": { "concurrently": "^8.2.2" }
+    "dev": "node dev.js",
+    "install-all": "cd backend && npm install && cd ../frontend && npm install",
+    "seed": "cd backend && npm run seed",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev"
+  }
 }

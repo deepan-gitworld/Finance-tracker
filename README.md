@@ -1,70 +1,57 @@
-# Finance: personal finance tracker with free, offline "AI" insights
+# Clarity — Personal Finance Tracker with Local Offline AI
 
-React + Vite, Node.js + Express, MongoDB, Recharts. No paid API, no keys, works offline.
+An Apple-inspired personal finance tracker built with **React**, **Node.js + Express**, **MongoDB**, and **Chart.js**.
 
-## Features
-- Add income and expenses (INR, change in `client/src/insights.js`)
-- Charts: spending by category, daily spending, 6-month income vs expense
-- Insights such as **"You spend more on Food"**, category changes vs last month, savings rate, daily pace and month-end projection
-- Monthly report with a "Save as PDF" button
-- Offline first: the app opens without internet, and entries made offline sync to MongoDB when you reconnect
-- Apple-style UI: blur nav, large type, soft motion, automatic dark mode
+### Why It's Best
+- **Zero API Cost ($0.00):** Built-in statistical & behavioral AI engine runs 100% locally — no OpenAI/Gemini API keys or billing required.
+- **Works 100% Offline:** Uses your local MongoDB instance (`mongodb://127.0.0.1:27017/personal_finance`) plus an automatic browser `localStorage` cache & sync queue if the server is temporarily offline.
+- **Apple-Grade UI:** Frosted glass navigation, SF-style typography, dark/light mode, smooth transitions, and responsive Chart.js visualizations.
+- **Smart AI Insights:** Automatically detects dominant spending (e.g., `"YOU SPEND MORE ON FOOD"`), month-over-month spikes, 50/30/20 savings rate health, weekend spending habits, micro-spending leaks, and end-of-month projections.
+- **Monthly Report:** Full category breakdown with month-over-month comparisons, CSV export, and Print/PDF support.
 
-## Why there is no API cost
-The insights are rules and arithmetic that run in the browser (`client/src/insights.js`). Nothing leaves your machine, so it is free and private.
+---
 
-## Requirements
-Node.js 18.11+, MongoDB running locally, VS Code, Git.
+## Run in VS Code
 
-## Run it
-1. Start MongoDB in a terminal (keep it running):
-   - macOS (Homebrew): `brew services start mongodb-community` or `mongod --dbpath ~/data/db`
-   - Linux: `sudo systemctl start mongod`
-   - Windows: `net start MongoDB`
-2. Open this folder in VS Code (`code .`), then in the VS Code terminal:
-   ```bash
-   npm run setup     # installs root, server and client packages
-   npm run seed      # optional: adds demo transactions
-   npm run dev       # API on :5000, app on http://localhost:5173
-   ```
-3. Open http://localhost:5173
-
-Config is in `server/.env` (copy of `.env.example`). Change `MONGO_URI` if your Mongo is elsewhere.
-
-## Test offline mode
-Production build (the service worker only runs here):
+### 1. Start Local MongoDB (macOS Homebrew)
 ```bash
-npm run build
-npm start          # http://localhost:5000
+brew services start mongodb-community
 ```
-Open the app once, then stop the server (or turn off Wi-Fi) and reload. The app still opens. Add an expense: the status pill shows "Offline · 1 waiting". Start the server again and it syncs.
+
+### 2. Install Dependencies
+Open the `finance-tracker` folder in VS Code, open the integrated terminal, and run:
+```bash
+npm run install-all
+```
+
+### 3. Seed Sample Data (Optional — triggers `"YOU SPEND MORE ON FOOD"`)
+```bash
+npm run seed
+```
+
+### 4. Start Backend & Frontend (in 2 terminal tabs)
+**Terminal 1 (Backend on port 5001):**
+```bash
+npm run dev:backend
+```
+
+**Terminal 2 (Frontend on port 5173):**
+```bash
+npm run dev:frontend
+```
+
+Open **http://localhost:5173** in your browser.
+
+---
 
 ## Push to GitHub
-Create an empty repo on github.com first, then:
+
 ```bash
+cd finance-tracker
 git init
 git add .
-git commit -m "Finance tracker"
+git commit -m "Initial commit: Clarity personal finance tracker with offline AI"
 git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/finance-tracker.git
+git remote add origin https://github.com/<YOUR_USERNAME>/<YOUR_REPO_NAME>.git
 git push -u origin main
 ```
-`.gitignore` already excludes `node_modules` and `.env`.
-
-## Structure
-```
-server/   index.js (API), Tx.js (Mongo model), seed.js
-client/src/
-  App.jsx       UI, charts, add sheet, report
-  insights.js   the insight engine
-  store.js      offline-first data + sync queue
-  styles.css    Apple-style design
-client/public/sw.js   offline cache
-```
-
-## Add your own insight
-Open `client/src/insights.js` and push to the `I` array, e.g. `I.push({ icon: '☕', title: '...', text: '...' })`. The first item is shown as the big banner.
-
-## Troubleshooting
-- "MongoDB connection failed": mongod is not running (step 1).
-- Port 5000 busy: change `PORT` in `server/.env` and the proxy in `client/vite.config.js`.
